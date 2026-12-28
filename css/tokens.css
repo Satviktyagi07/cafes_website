@@ -1,0 +1,61 @@
+@font-face { font-family: "Rozha One"; src: url("../fonts/rozha-one.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Anek Latin"; src: url("../fonts/anek-latin.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
+
+:root {
+  /* spacing */
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap: 144px; --section-gap-l: 200px;
+
+  /* type */
+  --font-display: "Rozha One", Georgia, serif;
+  --font-body: "Anek Latin", ui-sans-serif, system-ui, sans-serif;
+  --text-sm: 0.9375rem; --text-md: 1.0625rem;
+  --text-lead: clamp(1.125rem, 0.4vw + 1rem, 1.375rem);
+  --text-title: clamp(1.375rem, 0.6vw + 1.1rem, 1.75rem);
+  --text-section: clamp(2.375rem, 3.4vw + 1rem, 4.25rem);
+  --text-statement: clamp(2.25rem, 4.6vw + 0.75rem, 5rem);
+  --text-display: clamp(3.25rem, 7vw + 0.75rem, 7.5rem);
+  --tracking-display: -0.015em;
+
+  /* the lawn at night */
+  --color-paper: oklch(23% 0.045 152);
+  --color-paper-2: oklch(28% 0.052 152);
+  --color-paper-3: oklch(34% 0.058 152);
+  --color-ink: oklch(95% 0.022 120);
+  --color-ink-2: oklch(84% 0.035 130);
+  --color-muted: oklch(74% 0.045 140);
+  --color-rule: oklch(42% 0.05 150);
+  /* the bulbs */
+  --color-accent: oklch(84% 0.155 82);
+  --color-accent-deep: oklch(77% 0.155 78);
+  --color-accent-ink: oklch(24% 0.05 70);
+  --color-focus: oklch(86% 0.18 88);
+  /* the menu, printed on pistachio */
+  --color-leaf: oklch(93% 0.04 128);
+  --color-leaf-rule: oklch(80% 0.05 135);
+  --color-leaf-ink: oklch(25% 0.05 152);
+  --color-leaf-muted: oklch(43% 0.05 150);
+  /* the clay bowl */
+  --color-clay: oklch(31% 0.095 24);
+  --color-clay-ink: oklch(94% 0.03 60);
+  --color-clay-ink-2: oklch(85% 0.045 50);
+  --color-ember: oklch(15% 0.03 40);
+  --color-shade: oklch(12% 0.03 152);
+  --color-error: oklch(80% 0.13 35);
+
+  /* scrims over photographs */
+  --veil-strong: oklch(12% 0.03 152 / 0.88); --veil-mid: oklch(12% 0.03 152 / 0.4); --veil-top: oklch(12% 0.03 152 / 0.55); --veil-none: oklch(12% 0.03 152 / 0); --shade-inset: oklch(12% 0.03 60 / 0.35); --shade-knob: oklch(12% 0.03 60 / 0.45); --soot-strong: oklch(13% 0.03 40 / 0.92); --soot-mid: oklch(13% 0.03 40 / 0.5); --soot-none: oklch(13% 0.03 40 / 0);
+
+  /* depth */
+  --radius-card: 6px; --radius-pill: 999px;
+  --shadow-lift: 0 18px 40px oklch(12% 0.03 150 / 0.32), 0 3px 8px oklch(12% 0.03 150 / 0.22);
+  --shadow-dish: drop-shadow(0 36px 36px oklch(15% 0.04 40 / 0.45)) drop-shadow(0 6px 8px oklch(15% 0.04 40 / 0.3));
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 600ms;
+
+  --z-base: 1; --z-raised: 10; --z-nav: 300; --z-toast: 500;
+}
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap: 104px; --section-gap-l: 136px; } }
+@media (max-width: 40rem) { :root { --gutter: 20px; --section-gap: 80px; --section-gap-l: 104px; --gap-columns: 16px; } }
