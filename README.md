@@ -34,7 +34,7 @@ Do these in order. Everything except the domain has a free plan. None of the key
 8. **Domain.** Add it in Render under Custom Domains and copy the DNS records it shows. Render makes the HTTPS certificate. Then change `SITE_URL` and the webhook address.
 9. **Test, then go live.** Place an online order with a [Razorpay test card](https://razorpay.com/docs/payments/payments/test-card-details/), close the payment window once, cancel an order, and refund it in Razorpay. When all of it works, put in the live keys and a live webhook, and set `RAZORPAY_LIVE=true`. The server refuses live keys without it.
 
-Before real orders, move Render off the free plan. A free service sleeps after 15 quiet minutes, takes about a minute to wake, and a sleeping server misses the first try of a webhook.
+Before real orders, move Render off the free plan. A free service sleeps after 15 quiet minutes, takes about a minute to wake, and a sleeping server can miss the first try of a webhook.
 
 **Updates.** New code goes live when it reaches the branch Render follows. A new file in `server/migrations/` (`002_…sql`) is applied once, at the next start.
 
