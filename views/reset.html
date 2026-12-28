@@ -1,0 +1,8 @@
+    <form class="booking" data-api="/api/auth/reset" novalidate>
+      <p class="wide">If that email has an account, a 6 digit code is on its way. It works for 10 minutes.</p>
+      <div class="field wide"><label for="code">Code</label><input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></div>
+      <div class="field wide"><label for="password">New password, 10 characters or more</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="10" required></div>
+      <button class="btn wide" type="submit">Save and log in</button>
+      <p class="note wide" aria-live="polite"></p>
+      <p class="wide links"><button class="link" type="button" data-resend="reset">Send a new code</button></p>
+    </form>

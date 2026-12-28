@@ -1,0 +1,41 @@
+  <header class="menu-head">
+    <div class="container nav__row">{{nav}}</div>
+    <div class="container menu-head__title">
+      <h1>The whole menu</h1>
+      <div class="menu-head__tools">
+        <form class="field search" role="search" action="/menu">
+          <label for="q">Search the menu</label>
+          <input id="q" name="q" type="search" autocomplete="off" value="{{q}}">
+        </form>
+        <button class="switch" type="button" role="switch" aria-checked="false" data-veg>
+          <span>Vegetarian only</span>
+          <span class="switch__track" aria-hidden="true"><span class="switch__knob"></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <nav class="courses" aria-label="Menu sections">
+    <div class="container">
+{{courses}}
+    </div>
+  </nav>
+  <main id="main" class="container">
+    <p class="menu-empty" role="status" hidden>No dish matches that. Try a shorter word, or turn off Vegetarian only.</p>
+{{menu}}
+    <p class="menu-note">Taxes and delivery are added in the basket. Tell the bistro about any allergy before you order.</p>
+  </main>
+  <dialog class="dialog" aria-labelledby="dish-name">
+    <form class="booking">
+      <h2 class="wide" id="dish-name"></h2>
+      <p class="wide" data-dish-text></p>
+      <p class="wide total" data-dish-price></p>
+      <div class="field wide">
+        <label for="quantity">Quantity</label>
+        <input id="quantity" name="quantity" type="number" inputmode="numeric" min="1" max="50" value="1" required>
+      </div>
+      <button class="btn wide" type="submit" value="add">Add to basket</button>
+      <button class="btn btn--quiet" type="submit" value="buy">Buy now</button>
+      <button class="btn btn--quiet" type="button" data-close>Close</button>
+      <p class="note wide" aria-live="polite"></p>
+    </form>
+  </dialog>

@@ -1,0 +1,200 @@
+  <header class="nav">
+    <div class="container nav__row">{{nav}}</div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="garden">
+        <img src="/images/garden-dark-2400.webp" srcset="/images/garden-dark-1200.webp 1200w, /images/garden-dark-2400.webp 2400w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" width="2400" height="1600" alt="">
+        <img class="garden__lit" src="/images/garden-2400.webp" srcset="/images/garden-1200.webp 1200w, /images/garden-2400.webp 2400w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" width="2400" height="1600" fetchpriority="high" alt="Wooden tables on a lawn at dusk under strings of warm bulbs">
+      </div>
+      <div class="container hero__body">
+        <div>
+          <h1>Dinner under the lawn lights</h1>
+          <p class="lead">Tandoor, wood-fired pizza and good coffee on <span class="nb">NH-58</span>, Meerut.</p>
+          <div class="hero__actions">
+            <a class="btn" href="#book">Book a table</a>
+            <a class="link" href="/menu">Read the menu</a>
+          </div>
+        </div>
+        <button class="switch" type="button" role="switch" aria-checked="true">
+          <span>Garden lights</span>
+          <span class="switch__track" aria-hidden="true"><span class="switch__knob"></span></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="distance" aria-label="How far it is">
+      <div class="container">
+        <p data-words>An hour from Ghaziabad, two from Delhi, and dinner is waiting on the lawn.</p>
+      </div>
+    </section>
+
+    <section class="oven">
+      <div class="oven__photo"><img src="/images/oven-2400.webp" srcset="/images/oven-1200.webp 1200w, /images/oven-2400.webp 2400w" sizes="100vw" width="2400" height="1600" loading="lazy" alt="Three pizzas baking beside burning logs"></div>
+      <div class="oven__text">
+        <div class="container">
+          <h2>The pizza oven burns real wood</h2>
+          <p class="lead">Margherita, Farmhouse Special or charcoal-grilled paneer tikka, from {{lowest_pizza}}.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu" id="menu">
+      <div class="container menu__grid">
+        <div class="menu__stage">
+          <img src="/images/dish-paneer-900.webp" data-dish="paneer" width="900" height="1125" alt="Paneer tikka skewers in an iron pan" loading="lazy" class="is-on">
+          <img src="/images/dish-shahi-900.webp" data-dish="shahi" width="900" height="1125" alt="Paneer in tomato gravy with cream" loading="lazy">
+          <img src="/images/dish-kofta-900.webp" data-dish="kofta" width="900" height="1125" alt="Malai kofta with naan" loading="lazy">
+          <img src="/images/dish-pizza-900.webp" data-dish="pizza" width="900" height="1125" alt="Pizza coming out of a wood-fired oven" loading="lazy">
+          <img src="/images/dish-pasta-900.webp" data-dish="pasta" width="900" height="1125" alt="Penne in white sauce" loading="lazy">
+          <img src="/images/dish-rolls-900.webp" data-dish="rolls" width="900" height="1125" alt="Fried spring rolls with a dip" loading="lazy">
+          <img src="/images/dish-jalebi-900.webp" data-dish="jalebi" width="900" height="1125" alt="Jalebi in a clay bowl of rabri" loading="lazy">
+          <img src="/images/dish-brownie-900.webp" data-dish="brownie" width="900" height="1125" alt="Brownie with ice cream and chocolate sauce" loading="lazy">
+          <img src="/images/dish-coffee-900.webp" data-dish="coffee" width="900" height="1125" alt="Cappuccino on a wooden table" loading="lazy">
+        </div>
+        <div>
+          <h2>Start with these at Meera’s</h2>
+          <div class="tabs" role="tablist" aria-label="Menu sections">
+            <button type="button" role="tab" id="tab-tandoor" aria-controls="panel-tandoor" aria-selected="true">Tandoor</button>
+            <button type="button" role="tab" id="tab-oven" aria-controls="panel-oven" aria-selected="false" tabindex="-1">Pizza and pasta</button>
+            <button type="button" role="tab" id="tab-chinese" aria-controls="panel-chinese" aria-selected="false" tabindex="-1">Chinese</button>
+            <button type="button" role="tab" id="tab-cafe" aria-controls="panel-cafe" aria-selected="false" tabindex="-1">Café</button>
+            <button type="button" role="tab" id="tab-sweet" aria-controls="panel-sweet" aria-selected="false" tabindex="-1">Sweet</button>
+            <button type="button" role="tab" id="tab-cups" aria-controls="panel-cups" aria-selected="false" tabindex="-1">Drinks</button>
+          </div>
+          <section class="panel" role="tabpanel" id="panel-tandoor" aria-labelledby="tab-tandoor">
+            <h3>Tandoor</h3>
+            <ul class="dishes">
+              <li data-slug="paneer-tikka"><div><button type="button" class="dish" data-photo="paneer" aria-pressed="false">{{name}}</button> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">{{price}}</span>{{add}}<p>Marinated in yogurt and spices</p></li>
+              <li data-slug="dahi-ke-sholay"><div><span class="dish">{{name}}</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">{{price}}</span>{{add}}<p>Hung yogurt, crisp outside</p></li>
+              <li data-slug="shahi-paneer"><div><button type="button" class="dish" data-photo="shahi" aria-pressed="false">{{name}}</button> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">{{price}}</span>{{add}}<p>Cashew and tomato gravy with cream</p></li>
+              <li data-slug="malai-kofta"><div><button type="button" class="dish" data-photo="kofta" aria-pressed="false">{{name}}</button> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">{{price}}</span>{{add}}<p>Soft cottage cheese balls in cashew gravy</p></li>
+              <li data-slug="butter-chicken"><div><span class="dish">{{name}}</span> <span class="mark mark--non-veg" role="img" aria-label="non-veg"></span></div><span class="price">{{price}}</span>{{add}}<p>Charcoal grilled, in tomato, butter and cream</p></li>
+              <li data-slug="dal-makhani"><div><span class="dish">{{name}}</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">{{price}}</span>{{add}}<p>Whole urad, rajma, butter and cream</p></li>
+            </ul>
+          </section>
+          <section class="panel" role="tabpanel" id="panel-oven" aria-labelledby="tab-oven">
+            <h3>Pizza and pasta</h3>
+            <ul class="dishes">
+              <li data-slug="margherita"><div><button type="button" class="dish" data-photo="pizza" aria-pressed="false">{{name}}</button> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">{{price}}</span>{{add}}<p>Tomato, mozzarella, fresh basil</p></li>
+              <li data-slug="farmhouse-special"><div><span class="dish">{{name}}</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">{{price}}</span>{{add}}<p>The one for the whole table</p></li>
+              <li data-slug="veg-alfredo-penne"><div><button type="button" class="dish" data-photo="pasta" aria-pressed="false">{{name}}</button> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">{{price}}</span>{{add}}<p>In a creamy white sauce</p></li>
+              <li data-slug="veg-lasagna"><div><span class="dish">{{name}}</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">{{price}}</span>{{add}}<p>Bell pepper, zucchini, carrot</p></li>
+            </ul>
+          </section>
+          <section class="panel" role="tabpanel" id="panel-chinese" aria-labelledby="tab-chinese">
+            <h3>Chinese</h3>
+            <ul class="dishes">
+              <li data-slug="spring-rolls"><div><button type="button" class="dish" data-photo="rolls" aria-pressed="false">{{name}}</button> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">{{price}}</span>{{add}}<p>Fried crisp, with a dip</p></li>
+              <li data-slug="veg-manchurian-dry"><div><span class="dish">{{name}}</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">{{price}}</span>{{add}}<p>Fried vegetable balls in a thick sauce</p></li>
+              <li data-slug="veg-chinese-sizzler"><div><span class="dish">{{name}}</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">{{price}}</span>{{add}}<p>Honey chilli potato, chilli paneer, manchurian, fried rice</p></li>
+              <li data-slug="chicken-hakka-noodles"><div><span class="dish">{{name}}</span> <span class="mark mark--non-veg" role="img" aria-label="non-veg"></span></div><span class="price">{{price}}</span>{{add}}<p>Tossed in the wok</p></li>
+            </ul>
+          </section>
+          <section class="panel" role="tabpanel" id="panel-cafe" aria-labelledby="tab-cafe">
+            <h3>Café</h3>
+            <ul class="dishes">
+              <li data-slug="avocado-toast"><div><span class="dish">{{name}}</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">{{price}}</span>{{add}}<p>Feta, pomegranate, pumpkin seed</p></li>
+              <li data-slug="crispy-shell-tacos"><div><span class="dish">{{name}}</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">{{price}}</span>{{add}}<p>Beans, cheese, fresh salsa</p></li>
+              <li data-slug="mozzarella-cheese-fingers"><div><span class="dish">{{name}}</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">{{price}}</span>{{add}}<p>With a chilli dip</p></li>
+              <li data-slug="fattoush"><div><span class="dish">{{name}}</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">{{price}}</span>{{add}}<p>Pita, mint, pomegranate, hummus on the side</p></li>
+            </ul>
+          </section>
+          <section class="panel" role="tabpanel" id="panel-sweet" aria-labelledby="tab-sweet">
+            <h3>Sweet</h3>
+            <ul class="dishes">
+              <li data-slug="jalebi-rabri"><div><button type="button" class="dish" data-photo="jalebi" aria-pressed="false">{{name}}</button> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">{{price}}</span>{{add}}<p>Hot jalebi over thickened milk</p></li>
+              <li data-slug="brownie-with-ice-cream"><div><button type="button" class="dish" data-photo="brownie" aria-pressed="false">{{name}}</button> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">{{price}}</span>{{add}}<p>Under chocolate sauce</p></li>
+              <li data-slug="hot-chocolate-sundae"><div><span class="dish">{{name}}</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">{{price}}</span>{{add}}<p>The tall glass</p></li>
+              <li data-slug="banana-split"><div><span class="dish">{{name}}</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">{{price}}</span>{{add}}<p>Ice cream, fruit and nuts</p></li>
+            </ul>
+          </section>
+          <section class="panel" role="tabpanel" id="panel-cups" aria-labelledby="tab-cups">
+            <h3>Drinks</h3>
+            <ul class="dishes">
+              <li data-slug="cappuccino"><div><button type="button" class="dish" data-photo="coffee" aria-pressed="false">{{name}}</button> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">{{price}}</span>{{add}}<p>A full 250 ml cup</p></li>
+              <li data-slug="cold-coffee"><div><span class="dish">{{name}}</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">{{price}}</span>{{add}}<p>Add ice cream if it is May</p></li>
+              <li data-slug="mango-matcha"><div><span class="dish">{{name}}</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">{{price}}</span>{{add}}<p>Fruit over green tea</p></li>
+              <li data-slug="meeras-shikanji"><div><span class="dish">{{name}}</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">{{price}}</span>{{add}}<p>The house lemonade</p></li>
+            </ul>
+          </section>
+          <p class="menu__more"><a class="link" href="/menu">See the whole menu, {{count}} dishes</a></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="endings">
+      <section class="ending ending--gold">
+        <img src="/images/cappuccino-top.webp" width="1100" height="1100" loading="lazy" alt="Cappuccino seen from above">
+        <h2>Slow down over a cappuccino</h2>
+        <p class="lead">Or go cold with a Choco Hazelnut Frappe, or a matcha made with fresh mango.</p>
+      </section>
+      <section class="ending ending--clay">
+        <img src="/images/jalebi-rabri-bowl.webp" width="1400" height="1068" loading="lazy" alt="Jalebi in a clay bowl of rabri with pistachio">
+        <h2>Or jalebi, sunk in rabri</h2>
+        <p class="lead">Hot, sticky and cold at once. Order one more spoon than you think.</p>
+      </section>
+    </div>
+
+    <section class="visit" id="visit">
+      <div class="container visit__grid">
+        <div>
+          <h2>Two kitchens on the Meerut bypass</h2>
+          <div class="places">
+            <article class="place">
+              <h3>Meera’s Bistro, Kanker Khera</h3>
+              <p>Grand 5, <span class="nb">NH-58</span>, Kanker Khera Bypass Road, Meerut 250001</p>
+              <p class="place__hours">Every day<br>11 am to 10:30 pm</p>
+              <div class="place__links">
+                <a class="link" href="tel:+918191999560">+91 81919 99560</a>
+                <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Meera%27s+Bistro+Amoroso+Cafe+Kanker+Khera+Meerut">Directions</a>
+              </div>
+            </article>
+            <article class="place">
+              <h3>Meera’s Bistro 2.0, Rohta Road</h3>
+              <p>Near Garden City, Rohta Road, <span class="nb">NH-58</span>, Meerut</p>
+              <p class="place__hours">Every day<br>11 am to 11 pm</p>
+              <div class="place__links">
+                <a class="link" href="tel:+919520997014">+91 95209 97014</a>
+                <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Meera%27s+Bistro+2.0+Rohta+Road+Meerut">Directions</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <form class="booking" id="book" novalidate>
+          <h3 class="wide">Hold a table on WhatsApp</h3>
+          <div class="field wide">
+            <label for="place">Which one</label>
+            <select id="place" name="place">
+              <option value="918191999560">Kanker Khera</option>
+              <option value="919520997014">2.0, Rohta Road</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="date">Date</label>
+            <input id="date" name="date" type="date" required aria-describedby="note">
+          </div>
+          <div class="field">
+            <label for="time">Time</label>
+            <select id="time" name="time"><option>11:00 am</option><option>11:30 am</option><option>12:00 pm</option><option>12:30 pm</option><option>1:00 pm</option><option>1:30 pm</option><option>2:00 pm</option><option>2:30 pm</option><option>3:00 pm</option><option>3:30 pm</option><option>4:00 pm</option><option>4:30 pm</option><option>5:00 pm</option><option>5:30 pm</option><option>6:00 pm</option><option>6:30 pm</option><option>7:00 pm</option><option>7:30 pm</option><option selected>8:00 pm</option><option>8:30 pm</option><option>9:00 pm</option><option>9:30 pm</option></select>
+          </div>
+          <div class="field">
+            <label for="guests">Guests</label>
+            <input id="guests" name="guests" type="number" inputmode="numeric" min="1" max="200" value="4" required aria-describedby="note">
+          </div>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" autocomplete="name" required aria-describedby="note">
+          </div>
+          <button class="btn wide" type="submit">Write the message</button>
+          <p class="note wide" id="note" aria-live="polite">Opens WhatsApp with your request filled in. The bistro confirms it there.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+<!--credits--><p class="credits" data-credits>Photographs from Pexels: <a href="https://www.pexels.com/photo/9843184/">garden</a>, <a href="https://www.pexels.com/photo/18126715/">oven</a>, <a href="https://www.pexels.com/photo/33240983/">pizza</a>, <a href="https://www.pexels.com/photo/39537967/">cappuccino</a>, <a href="https://www.pexels.com/photo/29599050/">coffee</a>, <a href="https://www.pexels.com/photo/39852006/">jalebi</a>, <a href="https://www.pexels.com/photo/33430558/">paneer tikka</a>, <a href="https://www.pexels.com/photo/20408437/">curry</a>, <a href="https://www.pexels.com/photo/28125427/">kofta</a>, <a href="https://www.pexels.com/photo/3214160/">pasta</a>, <a href="https://www.pexels.com/photo/4001867/">spring rolls</a>, <a href="https://www.pexels.com/photo/36032862/">brownie</a>.</p><!--credits-->  <script type="application/ld+json">
+  [{"@context":"https://schema.org","@type":"Restaurant","name":"Meera's Bistro","telephone":"+91 81919 99560","servesCuisine":["North Indian","Chinese","Italian"],"address":{"@type":"PostalAddress","streetAddress":"Grand 5, NH-58, Kanker Khera Bypass Road","addressLocality":"Meerut","addressRegion":"Uttar Pradesh","postalCode":"250001","addressCountry":"IN"}},
+   {"@context":"https://schema.org","@type":"Restaurant","name":"Meera's Bistro 2.0","telephone":"+91 95209 97014","address":{"@type":"PostalAddress","streetAddress":"Near Garden City, Rohta Road, NH-58","addressLocality":"Meerut","addressRegion":"Uttar Pradesh","addressCountry":"IN"}}]
+  </script>

@@ -1,0 +1,33 @@
+    <form class="split" id="checkout" novalidate hidden>
+      <div class="stack">
+        <fieldset class="fields">
+          <legend>Who is it for</legend>
+          <div class="field wide"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="phone">Mobile number</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+          <div class="field"><label for="email">Email for updates</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        </fieldset>
+        <fieldset class="fields">
+          <legend>Where to</legend>
+          <div class="field wide" data-saved hidden><label for="saved">Saved addresses</label><select id="saved"></select></div>
+          <div class="field wide"><label for="line1">House and street</label><input id="line1" name="address.line1" autocomplete="address-line1" required></div>
+          <div class="field wide"><label for="line2">Area or landmark, if it helps</label><input id="line2" name="address.line2" autocomplete="address-line2"></div>
+          <div class="field"><label for="city">City</label><input id="city" name="address.city" autocomplete="address-level2" value="Meerut" required></div>
+          <div class="field"><label for="pincode">PIN code</label><input id="pincode" name="address.pincode" inputmode="numeric" autocomplete="postal-code" maxlength="6" required></div>
+          <div class="field wide"><label for="notes">Note for the kitchen, if any</label><textarea id="notes" name="notes" maxlength="300" rows="2"></textarea></div>
+        </fieldset>
+        <fieldset class="fields">
+          <legend>How to pay</legend>
+          <div class="wide choices" data-methods></div>
+        </fieldset>
+      </div>
+      <aside class="booking bill" aria-label="Order total">
+        <h2 class="wide">Your order</h2>
+        <ul class="bill__items wide" data-items></ul>
+        <div class="field"><label for="coupon">Discount code</label><input id="coupon" name="coupon" autocomplete="off" maxlength="40"></div>
+        <button class="btn btn--quiet" type="button" data-apply>Apply</button>
+        <dl class="bill__sums wide" data-sums></dl>
+        <button class="btn wide" type="submit">Place the order</button>
+        <p class="note wide" aria-live="polite"></p>
+      </aside>
+    </form>
+    <div data-problem hidden></div>

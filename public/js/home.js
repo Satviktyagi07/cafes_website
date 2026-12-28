@@ -1,4 +1,4 @@
-const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+import { $$ } from '/js/site.js';
 
 // Garden lights
 const lights = document.querySelector('.switch');

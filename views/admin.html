@@ -1,0 +1,17 @@
+    <form class="booking desk-login" id="admin-login" novalidate hidden>
+      <div class="field wide"><label for="email">Administrator email</label><input id="email" name="email" type="email" autocomplete="username" required></div>
+      <div class="field wide"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+      <button class="btn wide" type="submit">Log in</button>
+      <p class="note wide" aria-live="polite"></p>
+    </form>
+    <div data-desk hidden>
+      <div class="desk-tabs" role="tablist" aria-label="Orders desk">
+        <button type="button" role="tab" data-tab="orders">Orders</button>
+        <button type="button" role="tab" data-tab="products">Dishes</button>
+        <button type="button" role="tab" data-tab="customers">Customers</button>
+        <button type="button" role="tab" data-tab="coupons">Discounts</button>
+        <button type="button" role="tab" data-tab="settings">Settings</button>
+      </div>
+      <section class="desk" data-view role="tabpanel"></section>
+    </div>
+    <dialog class="dialog dialog--wide" data-dialog></dialog>
