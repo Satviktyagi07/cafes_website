@@ -98,10 +98,42 @@ button.dish { justify-self: start; padding: 0; border: 0; background: none; curs
 button.dish:hover, button.dish[aria-pressed="true"] { text-decoration-color: currentColor; }
 .dishes p { grid-column: 1; color: var(--color-leaf-muted); }
 .price { grid-column: 2; grid-row: 1; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* the Indian menu marks: a dot for vegetarian, a triangle for the rest */
+.mark { display: inline-grid; place-items: center; flex: none; width: 16px; height: 16px; border: 1.5px solid var(--color-veg); border-radius: var(--space-3xs); }
+.mark::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--color-veg); }
+.mark--non-veg { border-color: var(--color-nonveg); }
+.mark--non-veg::before { border-radius: 0; background: var(--color-nonveg); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.mark--egg { border-color: var(--color-egg); }
+.mark--egg::before { background: var(--color-egg); }
+.dishes .mark { margin-left: var(--space-2xs); }
 .menu__more { margin-top: var(--space-lg); }
 @media (prefers-reduced-motion: no-preference) {
   .js .panel li { animation: rise 0.6s var(--ease-out) backwards; animation-delay: calc(sibling-index() * 45ms); }
 }
+
+/* the whole menu, menu.html */
+.menu-head { background: var(--color-paper); }
+.menu-head__title { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-lg); padding-block: var(--space-2xl) var(--space-xl); }
+.menu-head h1 { font-size: var(--text-statement); line-height: 1; }
+.courses { position: sticky; top: 0; z-index: var(--z-nav); background: var(--color-paper); }
+.courses .container { display: flex; gap: var(--space-lg); overflow-x: auto; scrollbar-width: none; }
+.courses a { flex: none; display: inline-flex; align-items: center; min-height: 52px; border-bottom: 3px solid transparent; color: var(--color-ink-2); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.courses a:hover { color: var(--color-ink); }
+.courses a:focus-visible { outline-offset: -3px; }
+.courses a[aria-current] { color: var(--color-ink); border-bottom-color: var(--color-accent); }
+.menu-page { background: var(--color-leaf); }
+.menu-page main { color: var(--color-leaf-ink); --color-focus: var(--color-leaf-ink); }
+.menu-page .footer { background: var(--color-paper); color: var(--color-ink); }
+.course { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: var(--space-xl) var(--space-2xl); padding-block: var(--space-3xl); border-bottom: 1px solid var(--color-leaf-rule); scroll-margin-top: 52px; }
+.course > h2 { position: sticky; top: var(--space-3xl); align-self: start; }
+.course__groups { display: grid; gap: var(--space-2xl); }
+.group h3 { font-size: var(--text-title); line-height: 1.2; }
+.group ul { list-style: none; margin: var(--space-md) 0 0; padding: 0; columns: 2; column-gap: var(--space-2xl); }
+.group li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-md); padding-block: var(--space-xs); break-inside: avoid; line-height: 1.35; }
+.group li > span:first-child { display: flex; align-items: baseline; gap: var(--space-xs); font-weight: 550; }
+.group .mark { transform: translateY(1px); }
+.group p { grid-column: 1; padding-left: var(--space-lg); font-size: var(--text-sm); color: var(--color-leaf-muted); }
+.menu-note { max-width: 60ch; padding-block: var(--space-2xl) var(--space-3xl); color: var(--color-leaf-muted); }
 
 /* 5. how it ends */
 .endings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -163,9 +195,15 @@ button.dish:hover, button.dish[aria-pressed="true"] { text-decoration-color: cur
   .visit__grid { gap: var(--space-2xl); }
   .ending { min-height: 760px; }
 }
+@media (max-width: 60rem) {
+  .course { grid-template-columns: minmax(0, 1fr); padding-block: var(--space-2xl); }
+  .course > h2 { position: static; }
+}
 @media (max-width: 40rem) {
+  .group ul { columns: 1; }
+  .menu-head__title { flex-direction: column; align-items: flex-start; padding-block: var(--space-xl) var(--space-lg); }
   .nav__row { min-height: 72px; gap: var(--space-md); }
-  .nav .link--menu { display: none; }
+  .nav .link--menu, .menu-head .link--find { display: none; }
   .hero__body { flex-direction: column; align-items: flex-start; gap: var(--space-md); padding-bottom: var(--space-lg); }
   .garden img { object-position: 56% 40%; }
   .endings { grid-template-columns: minmax(0, 1fr); }

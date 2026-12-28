@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meera’s Bistro, Meerut: dinner on the lawn at NH-58</title>
-  <meta name="description" content="Meera’s Bistro in Kanker Khera, Meerut: tandoor, wood-fired pizza, Chinese and 24-karat gold coffee on NH-58. See the menu and book a table on WhatsApp.">
+  <meta name="description" content="Meera’s Bistro in Kanker Khera, Meerut: tandoor, wood-fired pizza, Chinese and coffee on NH-58. See the menu and book a table on WhatsApp.">
   <meta name="theme-color" content="#0c2415">
   <link rel="preload" href="fonts/rozha-one.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add('js');</script>
   <script type="application/ld+json">
-  [{"@context":"https://schema.org","@type":"Restaurant","name":"Meera's Bistro","telephone":"+91 81919 99560","servesCuisine":["North Indian","Chinese","Italian"],"hasMenu":"https://dinein.petpooja.com/orders/menu/ovgqik61/1/1482703","address":{"@type":"PostalAddress","streetAddress":"Grand 5, NH-58, Kanker Khera Bypass Road","addressLocality":"Meerut","addressRegion":"Uttar Pradesh","postalCode":"250001","addressCountry":"IN"}},
+  [{"@context":"https://schema.org","@type":"Restaurant","name":"Meera's Bistro","telephone":"+91 81919 99560","servesCuisine":["North Indian","Chinese","Italian"],"address":{"@type":"PostalAddress","streetAddress":"Grand 5, NH-58, Kanker Khera Bypass Road","addressLocality":"Meerut","addressRegion":"Uttar Pradesh","postalCode":"250001","addressCountry":"IN"}},
    {"@context":"https://schema.org","@type":"Restaurant","name":"Meera's Bistro 2.0","telephone":"+91 95209 97014","address":{"@type":"PostalAddress","streetAddress":"Near Garden City, Rohta Road, NH-58","addressLocality":"Meerut","addressRegion":"Uttar Pradesh","addressCountry":"IN"}}]
   </script>
 </head>
@@ -21,7 +21,7 @@
   <header class="nav">
     <div class="container nav__row">
       <a class="wordmark" href="#top" aria-label="Meera’s Bistro, back to top">Meera’s Bistro</a>
-      <a class="link link--menu" href="#menu">Menu</a>
+      <a class="link link--menu" href="menu.html">Menu</a>
       <a class="link" href="#visit">Find us</a>
     </div>
   </header>
@@ -35,10 +35,10 @@
       <div class="container hero__body">
         <div>
           <h1>Dinner under the lawn lights</h1>
-          <p class="lead">Tandoor, wood-fired pizza and gold-leaf coffee on <span class="nb">NH-58</span>, Meerut.</p>
+          <p class="lead">Tandoor, wood-fired pizza and good coffee on <span class="nb">NH-58</span>, Meerut.</p>
           <div class="hero__actions">
             <a class="btn" href="#book">Book a table</a>
-            <a class="link" href="#menu">Read the menu</a>
+            <a class="link" href="menu.html">Read the menu</a>
           </div>
         </div>
         <button class="switch" type="button" role="switch" aria-checked="true">
@@ -59,7 +59,7 @@
       <div class="oven__text">
         <div class="container">
           <h2>The pizza oven burns real wood</h2>
-          <p class="lead">Start with the farmhouse. Finish with Choco Burst: peanut butter, hazelnut and banana on a pizza base.</p>
+          <p class="lead">Margherita, Farmhouse Special or charcoal-grilled paneer tikka, from ₹580.</p>
         </div>
       </div>
     </section>
@@ -78,71 +78,72 @@
           <img src="images/dish-coffee-900.webp" data-dish="coffee" width="900" height="1125" alt="Cappuccino on a wooden table" loading="lazy">
         </div>
         <div>
-          <h2>What people order at Meera’s</h2>
+          <h2>Start with these at Meera’s</h2>
           <div class="tabs" role="tablist" aria-label="Menu sections">
             <button type="button" role="tab" id="tab-tandoor" aria-controls="panel-tandoor" aria-selected="true">Tandoor</button>
             <button type="button" role="tab" id="tab-oven" aria-controls="panel-oven" aria-selected="false" tabindex="-1">Pizza and pasta</button>
             <button type="button" role="tab" id="tab-chinese" aria-controls="panel-chinese" aria-selected="false" tabindex="-1">Chinese</button>
-            <button type="button" role="tab" id="tab-snacks" aria-controls="panel-snacks" aria-selected="false" tabindex="-1">Chaat</button>
+            <button type="button" role="tab" id="tab-cafe" aria-controls="panel-cafe" aria-selected="false" tabindex="-1">Café</button>
             <button type="button" role="tab" id="tab-sweet" aria-controls="panel-sweet" aria-selected="false" tabindex="-1">Sweet</button>
-            <button type="button" role="tab" id="tab-cups" aria-controls="panel-cups" aria-selected="false" tabindex="-1">Coffee</button>
+            <button type="button" role="tab" id="tab-cups" aria-controls="panel-cups" aria-selected="false" tabindex="-1">Drinks</button>
           </div>
           <section class="panel" role="tabpanel" id="panel-tandoor" aria-labelledby="tab-tandoor">
             <h3>Tandoor</h3>
             <ul class="dishes">
-              <li><span class="dish">Dahi ke sholay</span><p>Hung curd in a crisp shell</p></li>
-              <li><button type="button" class="dish" data-photo="paneer" aria-pressed="false">Paneer tikka</button><p>From the tandoor, with mint chutney</p></li>
-              <li><button type="button" class="dish" data-photo="shahi" aria-pressed="false">Shahi paneer</button><p>In a rich tomato and cream gravy</p></li>
-              <li><button type="button" class="dish" data-photo="kofta" aria-pressed="false">Malai kofta</button><p>Soft dumplings in a mild gravy</p></li>
-              <li><span class="dish">Dal makhani</span><p>Slow black dal, best with butter naan</p></li>
-              <li><span class="dish">Roomali roti</span><p>Thin as a handkerchief, folded hot</p></li>
+              <li><div><button type="button" class="dish" data-photo="paneer" aria-pressed="false">Paneer Tikka</button> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">₹479</span><p>Marinated in yogurt and spices</p></li>
+              <li><div><span class="dish">Dahi Ke Sholay</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">₹489</span><p>Hung yogurt, crisp outside</p></li>
+              <li><div><button type="button" class="dish" data-photo="shahi" aria-pressed="false">Shahi Paneer</button> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">₹525</span><p>Cashew and tomato gravy with cream</p></li>
+              <li><div><button type="button" class="dish" data-photo="kofta" aria-pressed="false">Malai Kofta</button> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">₹509</span><p>Soft cottage cheese balls in cashew gravy</p></li>
+              <li><div><span class="dish">Butter Chicken</span> <span class="mark mark--non-veg" role="img" aria-label="non-veg"></span></div><span class="price">₹509</span><p>Charcoal grilled, in tomato, butter and cream</p></li>
+              <li><div><span class="dish">Dal Makhani</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">₹525</span><p>Whole urad, rajma, butter and cream</p></li>
             </ul>
           </section>
           <section class="panel" role="tabpanel" id="panel-oven" aria-labelledby="tab-oven">
             <h3>Pizza and pasta</h3>
             <ul class="dishes">
-              <li><button type="button" class="dish" data-photo="pizza" aria-pressed="false">Farmhouse pizza</button><p>From the wood-fired oven</p></li>
-              <li><button type="button" class="dish" data-photo="pasta" aria-pressed="false">White sauce pasta</button><p>Creamy, with penne</p></li>
-              <li><span class="dish">Lasagne</span><p>Baked in layers</p></li>
-              <li><span class="dish">Choco Burst pizza</span><p>Peanut butter, hazelnut and banana</p></li>
+              <li><div><button type="button" class="dish" data-photo="pizza" aria-pressed="false">Margherita</button> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">₹580</span><p>Tomato, mozzarella, fresh basil</p></li>
+              <li><div><span class="dish">Farmhouse Special</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">₹610</span><p>The one for the whole table</p></li>
+              <li><div><button type="button" class="dish" data-photo="pasta" aria-pressed="false">Veg Alfredo Penne</button> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">₹429</span><p>In a creamy white sauce</p></li>
+              <li><div><span class="dish">Veg Lasagna</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">₹489</span><p>Bell pepper, zucchini, carrot</p></li>
             </ul>
           </section>
           <section class="panel" role="tabpanel" id="panel-chinese" aria-labelledby="tab-chinese">
             <h3>Chinese</h3>
             <ul class="dishes">
-              <li><button type="button" class="dish" data-photo="rolls" aria-pressed="false">Veg spring rolls</button><p>Fried crisp, with a dip</p></li>
-              <li><span class="dish">Dry manchurian</span><p>Tossed in a dark, garlicky glaze</p></li>
-              <li><span class="dish">Chinese sizzler</span><p>Arrives loud, on a hot plate</p></li>
-              <li><span class="dish">Sweet corn soup</span><p>The gentle start</p></li>
+              <li><div><button type="button" class="dish" data-photo="rolls" aria-pressed="false">Spring Rolls</button> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">₹449</span><p>Fried crisp, with a dip</p></li>
+              <li><div><span class="dish">Veg Manchurian, dry</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">₹439</span><p>Fried vegetable balls in a thick sauce</p></li>
+              <li><div><span class="dish">Veg Chinese Sizzler</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">₹809</span><p>Honey chilli potato, chilli paneer, manchurian, fried rice</p></li>
+              <li><div><span class="dish">Chicken Hakka Noodles</span> <span class="mark mark--non-veg" role="img" aria-label="non-veg"></span></div><span class="price">₹439</span><p>Tossed in the wok</p></li>
             </ul>
           </section>
-          <section class="panel" role="tabpanel" id="panel-snacks" aria-labelledby="tab-snacks">
-            <h3>Chaat</h3>
+          <section class="panel" role="tabpanel" id="panel-cafe" aria-labelledby="tab-cafe">
+            <h3>Café</h3>
             <ul class="dishes">
-              <li><span class="dish">Palak patta chaat</span><p>Fried spinach leaves, curd and chutney</p></li>
-              <li><span class="dish">Pav bhaji</span><p>Buttered buns, spiced mash</p></li>
-              <li><span class="dish">Mozzarella sticks</span><p>Fried, with a long pull</p></li>
+              <li><div><span class="dish">Avocado Toast</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">₹425</span><p>Feta, pomegranate, pumpkin seed</p></li>
+              <li><div><span class="dish">Crispy Shell Tacos</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">₹495</span><p>Beans, cheese, fresh salsa</p></li>
+              <li><div><span class="dish">Mozzarella Cheese Fingers</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">₹395</span><p>With a chilli dip</p></li>
+              <li><div><span class="dish">Fattoush</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">₹445</span><p>Pita, mint, pomegranate, hummus on the side</p></li>
             </ul>
           </section>
           <section class="panel" role="tabpanel" id="panel-sweet" aria-labelledby="tab-sweet">
             <h3>Sweet</h3>
             <ul class="dishes">
-              <li><button type="button" class="dish" data-photo="jalebi" aria-pressed="false">Jalebi rabri</button><p>Hot jalebi over thickened milk</p></li>
-              <li><button type="button" class="dish" data-photo="brownie" aria-pressed="false">Brownie with ice cream</button><p>Under chocolate sauce</p></li>
-              <li><span class="dish">Hot chocolate fudge</span><p>The tall glass</p></li>
-              <li><span class="dish">Banana split</span><p>Ice cream, fruit and fudge</p></li>
+              <li><div><button type="button" class="dish" data-photo="jalebi" aria-pressed="false">Jalebi Rabri</button> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">₹299</span><p>Hot jalebi over thickened milk</p></li>
+              <li><div><button type="button" class="dish" data-photo="brownie" aria-pressed="false">Brownie with Ice Cream</button> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">₹269</span><p>Under chocolate sauce</p></li>
+              <li><div><span class="dish">Hot Chocolate Sundae</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">₹319</span><p>The tall glass</p></li>
+              <li><div><span class="dish">Banana Split</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">₹269</span><p>Ice cream, fruit and nuts</p></li>
             </ul>
           </section>
           <section class="panel" role="tabpanel" id="panel-cups" aria-labelledby="tab-cups">
-            <h3>Coffee</h3>
+            <h3>Drinks</h3>
             <ul class="dishes">
-              <li><span class="dish">24-karat gold coffee</span><p>Cappuccino under edible gold leaf</p></li>
-              <li><button type="button" class="dish" data-photo="coffee" aria-pressed="false">Cappuccino</button><p>The same cup, without the jewellery</p></li>
-              <li><span class="dish">Cold coffee</span><p>For the afternoon tables</p></li>
-              <li><span class="dish">Masala chai</span><p>For the drive home</p></li>
+              <li><div><button type="button" class="dish" data-photo="coffee" aria-pressed="false">Cappuccino</button> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">₹270</span><p>A full 250 ml cup</p></li>
+              <li><div><span class="dish">Cold Coffee</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">₹255</span><p>Add ice cream if it is May</p></li>
+              <li><div><span class="dish">Mango Matcha</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">₹270</span><p>Fruit over green tea</p></li>
+              <li><div><span class="dish">Meera’s Shikanji</span> <span class="mark mark--veg" role="img" aria-label="veg"></span></div><span class="price">₹199</span><p>The house lemonade</p></li>
             </ul>
           </section>
-          <p class="menu__more"><a class="link" href="https://dinein.petpooja.com/orders/menu/ovgqik61/1/1482703">Full menu and today’s prices</a></p>
+          <p class="menu__more"><a class="link" href="menu.html">See the whole menu, 280 dishes</a></p>
         </div>
       </div>
     </section>
@@ -150,8 +151,8 @@
     <div class="endings">
       <section class="ending ending--gold">
         <img src="images/cappuccino-top.webp" width="1100" height="1100" loading="lazy" alt="Cappuccino seen from above">
-        <h2>Coffee in <span class="nb">24-karat</span> gold</h2>
-        <p class="lead">A cappuccino with two sheets of edible gold leaf laid over the foam.</p>
+        <h2>Slow down over a cappuccino</h2>
+        <p class="lead">Or go cold with a Choco Hazelnut Frappe, or a matcha made with fresh mango.</p>
       </section>
       <section class="ending ending--clay">
         <img src="images/jalebi-rabri-bowl.webp" width="1400" height="1068" loading="lazy" alt="Jalebi in a clay bowl of rabri with pistachio">
@@ -222,7 +223,7 @@
     <div class="container">
       <span class="wordmark">Meera’s Bistro</span>
       <a class="link" href="https://www.instagram.com/meeras_bistro/">Instagram</a>
-      <a class="link" href="#menu">Menu</a>
+      <a class="link" href="menu.html">Menu</a>
       <a class="link" href="#book">Book a table</a>
       <p class="credits" data-credits>Photographs from Pexels: <a href="https://www.pexels.com/photo/9843184/">garden</a>, <a href="https://www.pexels.com/photo/18126715/">oven</a>, <a href="https://www.pexels.com/photo/33240983/">pizza</a>, <a href="https://www.pexels.com/photo/39537967/">cappuccino</a>, <a href="https://www.pexels.com/photo/29599050/">coffee</a>, <a href="https://www.pexels.com/photo/39852006/">jalebi</a>, <a href="https://www.pexels.com/photo/33430558/">paneer tikka</a>, <a href="https://www.pexels.com/photo/20408437/">curry</a>, <a href="https://www.pexels.com/photo/28125427/">kofta</a>, <a href="https://www.pexels.com/photo/3214160/">pasta</a>, <a href="https://www.pexels.com/photo/4001867/">spring rolls</a>, <a href="https://www.pexels.com/photo/36032862/">brownie</a>.</p>
     </div>

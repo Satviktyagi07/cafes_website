@@ -35,6 +35,7 @@
   --color-leaf-rule: oklch(80% 0.05 135);
   --color-leaf-ink: oklch(25% 0.05 152);
   --color-leaf-muted: oklch(43% 0.05 150);
+  --color-veg: oklch(48% 0.13 148); --color-nonveg: oklch(47% 0.16 30); --color-egg: oklch(55% 0.12 70);
   /* the clay bowl */
   --color-clay: oklch(31% 0.095 24);
   --color-clay-ink: oklch(94% 0.03 60);
