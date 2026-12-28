@@ -1,0 +1,7 @@
+    <form class="booking" data-api="/api/auth/verify" novalidate>
+      <p class="wide">A 6 digit code is on its way to your email. It works for 10 minutes.</p>
+      <div class="field wide"><label for="code">Code</label><input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></div>
+      <button class="btn wide" type="submit">Finish signing up</button>
+      <p class="note wide" aria-live="polite"></p>
+      <p class="wide links"><button class="link" type="button" data-resend="signup">Send a new code</button> <a class="link" href="/signup" data-keep-next>Use another email</a></p>
+    </form>
