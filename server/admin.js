@@ -146,7 +146,7 @@ export function adminRoutes(limits) {
     const v = parse(z.object({
       code: z.string({ error: 'Enter a code.' }).trim().toUpperCase().regex(/^[A-Z0-9]{3,20}$/, 'Use 3 to 20 letters and numbers.'),
       kind: z.enum(['percent', 'amount']), value: z.number({ error: 'Enter the discount.' }).positive('Enter the discount.').max(100_000),
-      min_subtotal: rupee('the smallest basket').default(0),
+      min_subtotal: rupee('the smallest cart').default(0),
     }).refine((c) => c.kind === 'amount' || (Number.isInteger(c.value) && c.value <= 100), { message: 'Enter a whole percentage from 1 to 100.', path: ['value'] }), req.body);
     const row = await one('insert into coupons (code, percent, amount, min_subtotal) values ($1, $2, $3, $4) on conflict do nothing returning code',
       [v.code, v.kind === 'percent' ? v.value : null, v.kind === 'amount' ? Math.round(v.value * 100) : null, v.min_subtotal]);

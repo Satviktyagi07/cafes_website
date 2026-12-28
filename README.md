@@ -1,6 +1,6 @@
 # Meera's Bistro
 
-The bistro's website with online ordering: menu, basket, accounts, checkout, order tracking and an orders desk for the staff. One Node server (Express) sends the pages and the API. Orders live in Postgres.
+The bistro's website with online ordering: menu, cart, accounts, checkout, order tracking and an orders desk for the staff. One Node server (Express) sends the pages and the API. Orders live in Postgres.
 
 ## Run it on a computer
 
@@ -72,7 +72,7 @@ Money is stored in paise. The full definition is in `server/migrations/001_init.
 | `admin_users` | Administrators, separate from customers |
 | `sessions`, `otps` | Logins and emailed codes, as hashes |
 | `categories`, `products` | The menu, with prices and optional stock |
-| `carts`, `cart_items` | One basket per customer or visitor |
+| `carts`, `cart_items` | One cart per customer or visitor |
 | `orders`, `order_items`, `order_events` | Orders, a copy of each dish's name and price, and every status change |
 | `payments`, `webhook_events` | One payment per order, and the Razorpay events already handled |
 | `coupons`, `settings` | Discount codes, charges, hours and delivery area |

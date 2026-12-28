@@ -25,7 +25,7 @@ async function findCart(req, res, create) {
   return one('insert into carts (token_hash) values ($1) returning id', [hashToken(fresh)]);
 }
 
-/** After login, moves what was in the visitor's basket into the account's basket. */
+/** After login, moves what was in the visitor's cart into the account's cart. */
 export async function adoptCart(req, res, userId) {
   const token = readCookie(req, CART);
   if (!token) return;
@@ -47,7 +47,7 @@ const summary = async (cart) => {
   return { ...totals, count: totals.items.reduce((n, i) => n + i.quantity, 0) };
 };
 
-/** For the navigation on every page: who is signed in, and how full the basket is. */
+/** For the navigation on every page: who is signed in, and how full the cart is. */
 export async function visitor(req, res) {
   const [user, cart] = [await sessionOwner(req, 'user'), await findCart(req, res, false)];
   const { subtotal, count } = await summary(cart);
@@ -79,7 +79,7 @@ export function cartRoutes() {
     const v = parse(z.object({ id, quantity }), { ...req.body, id: req.params.id });
     const cart = await findCart(req, res, false);
     const product = cart && (await one('select p.name, p.stock from cart_items i join products p on p.id = i.product_id where i.cart_id = $1 and p.id = $2', [cart.id, v.id]));
-    if (!product) throw new HttpError(404, 'That dish is not in your basket.');
+    if (!product) throw new HttpError(404, 'That dish is not in your cart.');
     if (product.stock !== null && v.quantity > product.stock) throw new HttpError(409, `Only ${product.stock} of ${product.name} left today.`);
     await query('update cart_items set quantity = $3 where cart_id = $1 and product_id = $2', [cart.id, v.id, v.quantity]);
     res.json(await summary(cart));

@@ -121,10 +121,10 @@ async function coupons() {
   const list = await get('/coupons');
   const form = el('form', { className: 'booking' }, el('h2', { className: 'wide' }, 'New discount code'),
     field('Code', el('input', { name: 'code', required: true, autocapitalize: 'characters' })), field('Kind', select('kind', [['percent', 'Percent off'], ['amount', 'Rupees off']])),
-    field('How much', el('input', { name: 'value', type: 'number', min: '1', required: true })), field('Smallest basket in rupees', el('input', { name: 'min_subtotal', type: 'number', min: '0', value: '0' })),
+    field('How much', el('input', { name: 'value', type: 'number', min: '1', required: true })), field('Smallest cart in rupees', el('input', { name: 'min_subtotal', type: 'number', min: '0', value: '0' })),
     el('button', { className: 'btn wide', type: 'submit' }, 'Add the code'), note());
   onSubmit(form, async (v) => { await api('POST', '/admin/coupons', { ...v, value: numberOrNull(v.value), min_subtotal: Number(v.min_subtotal) }); await show('coupons'); });
-  view.replaceChildren(el('div', { className: 'split' }, table(['Code', 'Takes off', 'Smallest basket', 'Works now'], list.map((c) => [
+  view.replaceChildren(el('div', { className: 'split' }, table(['Code', 'Takes off', 'Smallest cart', 'Works now'], list.map((c) => [
     c.code, c.percent ? `${c.percent}%` : rupees(c.amount), rupees(c.min_subtotal),
     el('button', { className: 'link', type: 'button', 'aria-label': `Turn ${c.code} ${c.is_active ? 'off' : 'on'}`, onclick: () => api('PATCH', `/admin/coupons/${c.code}`, { is_active: !c.is_active }).then(() => show('coupons')).catch(fail) }, c.is_active ? 'Yes, turn off' : 'No, turn on')]), 'No codes yet.'), form));
 }

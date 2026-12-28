@@ -14,7 +14,7 @@ export async function price(db, cartId, couponCode, now = new Date()) {
   const clock = now.toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' });
   if (!s.accepting_orders) problems.push('Online ordering is closed right now. Call the bistro to order.');
   else if (clock < s.opens || clock >= s.closes) problems.push(`Online orders are taken from ${s.opens} to ${s.closes}.`);
-  if (!items.length) problems.push('Your basket is empty.');
+  if (!items.length) problems.push('Your cart is empty.');
   for (const i of items) if (!i.can_order) problems.push(`${i.name} is not available in that quantity. Change or remove it.`);
 
   const subtotal = items.reduce((n, i) => n + i.price * i.quantity, 0);
@@ -23,7 +23,7 @@ export async function price(db, cartId, couponCode, now = new Date()) {
   if (couponCode) {
     coupon = await db.one('select * from coupons where code = $1 and is_active', [couponCode.trim().toUpperCase()]);
     if (!coupon) couponProblem = 'That code is not valid.';
-    else if (subtotal < coupon.min_subtotal) couponProblem = `That code needs a basket of ${rupees(coupon.min_subtotal)} or more.`;
+    else if (subtotal < coupon.min_subtotal) couponProblem = `That code needs a cart of ${rupees(coupon.min_subtotal)} or more.`;
     else discount = Math.min(subtotal, coupon.amount ?? Math.round((subtotal * coupon.percent) / 100));
     if (couponProblem) coupon = null;
   }

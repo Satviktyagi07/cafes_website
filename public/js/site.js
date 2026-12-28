@@ -1,4 +1,4 @@
-/* Shared by every page: the API, forms, the navigation and the basket. */
+/* Shared by every page: the API, forms, the navigation and the cart. */
 export const $ = (s, el = document) => el.querySelector(s);
 export const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 export const rupees = (paise) => `₹${(paise / 100).toLocaleString('en-IN', { minimumFractionDigits: paise % 100 ? 2 : 0 })}`;
@@ -80,7 +80,7 @@ if (plainForm) {
   });
 }
 
-/* Basket count in the navigation, and the bar that follows a filled basket on the menu pages */
+/* Cart count in the navigation, and the bar that follows a filled cart on the menu pages */
 let bar;
 export function showBasket({ count, subtotal }, message) {
   const badge = $('[data-count]');
@@ -88,7 +88,7 @@ export function showBasket({ count, subtotal }, message) {
   badge.hidden = !count;
   if (!$('[data-add]')) return;
   if (!bar) {
-    bar = el('div', { className: 'basket-bar' }, el('p', { role: 'status' }), el('a', { className: 'link', href: '/cart' }, 'See basket'), el('a', { className: 'btn', href: '/checkout' }, 'Check out'));
+    bar = el('div', { className: 'basket-bar' }, el('p', { role: 'status' }), el('a', { className: 'link', href: '/cart' }, 'See cart'), el('a', { className: 'btn', href: '/checkout' }, 'Check out'));
     document.body.append(bar);
   }
   bar.hidden = !count && !message;
@@ -116,7 +116,7 @@ export const refreshVisitor = async () => {
 };
 refreshVisitor().catch(() => {}); // the page still works without the count
 
-/* The total, line by line, for the basket, checkout and order pages */
+/* The total, line by line, for the cart, checkout and order pages */
 export const sums = (o) => [
   ['Dishes', rupees(o.subtotal)],
   ...(o.discount ? [[`Discount${o.coupon ?? o.coupon_code ? `, ${o.coupon ?? o.coupon_code}` : ''}`, `−${rupees(o.discount)}`]] : []),

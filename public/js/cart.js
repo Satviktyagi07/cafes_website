@@ -6,7 +6,7 @@ function draw(cart, message) {
   showBasket(cart);
   box.removeAttribute('aria-busy');
   if (!cart.items.length) {
-    box.replaceChildren(el('div', { className: 'stack' }, el('p', { className: 'lead' }, 'Nothing in the basket yet.'), el('p', {}, el('a', { className: 'btn', href: '/menu' }, 'Read the menu'))));
+    box.replaceChildren(el('div', { className: 'stack' }, el('p', { className: 'lead' }, 'Nothing in the cart yet.'), el('p', {}, el('a', { className: 'btn', href: '/menu' }, 'Read the menu'))));
     return;
   }
   const row = (i) => el('li', {},
@@ -20,7 +20,7 @@ function draw(cart, message) {
 
   box.replaceChildren(
     el('ul', { className: 'rows rows--cart' }, cart.items.map(row)),
-    el('aside', { className: 'booking bill', 'aria-label': 'Basket total' },
+    el('aside', { className: 'booking bill', 'aria-label': 'Cart total' },
       el('h2', { className: 'wide' }, 'To pay'),
       el('dl', { className: 'bill__sums wide' }, sums(cart)),
       cart.problems.length ? el('ul', { className: 'problems wide' }, cart.problems.map((p) => el('li', {}, p))) : el('a', { className: 'btn wide', href: '/checkout' }, 'Check out'),

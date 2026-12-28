@@ -22,7 +22,7 @@
   <main id="main" class="container">
     <p class="menu-empty" role="status" hidden>No dish matches that. Try a shorter word, or turn off Vegetarian only.</p>
 {{menu}}
-    <p class="menu-note">Taxes and delivery are added in the basket. Tell the bistro about any allergy before you order.</p>
+    <p class="menu-note">Taxes and delivery are added in the cart. Tell the bistro about any allergy before you order.</p>
   </main>
   <dialog class="dialog" aria-labelledby="dish-name">
     <form class="booking">
@@ -33,7 +33,7 @@
         <label for="quantity">Quantity</label>
         <input id="quantity" name="quantity" type="number" inputmode="numeric" min="1" max="50" value="1" required>
       </div>
-      <button class="btn wide" type="submit" value="add">Add to basket</button>
+      <button class="btn wide" type="submit" value="add">Add to cart</button>
       <button class="btn btn--quiet" type="submit" value="buy">Buy now</button>
       <button class="btn btn--quiet" type="button" data-close>Close</button>
       <p class="note wide" aria-live="polite"></p>

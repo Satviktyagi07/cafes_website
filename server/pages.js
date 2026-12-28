@@ -24,7 +24,7 @@ const fill = (text, values) => text.replace(/\{\{([\w.]+)\}\}/g, (_, k) => (k.st
 
 const FORM = 'form'; // narrow page with one form
 const PAGES = {
-  '/cart': { view: 'cart', title: 'Your basket', script: 'cart' },
+  '/cart': { view: 'cart', title: 'Your cart', script: 'cart' },
   '/checkout': { view: 'checkout', title: 'Check out', script: 'checkout', account: true },
   '/orders/:number': { view: 'order', title: 'Your order', script: 'order', account: true },
   '/account': { view: 'account', title: 'Your account', script: 'account', account: true },
@@ -64,16 +64,16 @@ ${page.script || page.width ? '    <noscript><p class="note is-error">Turn on Ja
 export const errorPage = (title, text) => simple({ title, html: `    <p class="lead">${esc(text)}</p>\n    <p><a class="link" href="/">Go to the front page</a></p>\n` });
 
 const onSale = (p) => p.is_available && p.stock !== 0;
-const addButton = (p) => (onSale(p) ? `<button class="add" type="button" data-add="${p.id}" aria-label="Add ${esc(p.name)} to the basket">Add</button>` : '<span class="add add--out">Sold out</span>');
+const addButton = (p) => (onSale(p) ? `<button class="add" type="button" data-add="${p.id}" aria-label="Add ${esc(p.name)} to the cart">Add to cart</button>` : '<span class="add add--out">Sold out</span>');
 const products = () => query('select p.*, c.slug as category from products p join categories c on c.id = p.category_id where p.deleted_at is null order by c.position, p.id');
 
 async function homePage(req, res) {
   const all = await products(), bySlug = new Map(all.map((p) => [p.slug, p]));
-  const pizzas = all.filter((p) => p.group_name === 'Pizza').map((p) => p.price);
+  const named = ['margherita', 'farmhouse-special', 'paneer-tikka-pizza'].flatMap((slug) => bySlug.get(slug)?.price ?? []); // the pizzas the page names
   const body = fill(home[0].replace(/<li data-slug="([\w-]+)">.*?<\/li>/g, (li, slug) => {
     const p = bySlug.get(slug);
     return p ? fill(li, { name: esc(p.name), price: rupees(p.price), add: addButton(p) }) : '';
-  }), { nav, count: all.length, lowest_pizza: pizzas.length ? rupees(Math.min(...pizzas)) : 'the oven' });
+  }), { nav, count: all.length, lowest_pizza: named.length ? rupees(Math.min(...named)) : 'the oven' });
   res.send(render({
     title: 'Meera’s Bistro, Meerut: dinner on the lawn at NH-58', script: 'home', head: home[2], credits: home[1], body,
     description: 'Meera’s Bistro in Kanker Khera, Meerut: tandoor, wood-fired pizza, Chinese and coffee on NH-58. Order online or book a table on WhatsApp.',

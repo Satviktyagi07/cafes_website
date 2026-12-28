@@ -24,7 +24,7 @@ try {
   const c = await load();
   const problems = [...c.problems, ...(c.methods.length ? [] : ['No way to pay is open right now. Call the bistro to order.'])];
   if (problems.length) {
-    stop(el('ul', { className: 'problems' }, problems.map((p) => el('li', {}, p))), el('p', {}, el('a', { className: 'btn', href: c.items.length ? '/cart' : '/menu' }, c.items.length ? 'Back to the basket' : 'Read the menu')));
+    stop(el('ul', { className: 'problems' }, problems.map((p) => el('li', {}, p))), el('p', {}, el('a', { className: 'btn', href: c.items.length ? '/cart' : '/menu' }, c.items.length ? 'Back to the cart' : 'Read the menu')));
   } else {
     for (const k of ['name', 'phone', 'email']) field(k).value = c.customer[k];
     const use = (a) => ['line1', 'line2', 'city', 'pincode'].forEach((k) => { field(`address.${k}`).value = a ? a[k] : k === 'city' ? 'Meerut' : ''; });
